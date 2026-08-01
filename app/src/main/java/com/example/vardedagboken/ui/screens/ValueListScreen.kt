@@ -51,8 +51,10 @@ fun ValueListScreen(
     var showDialog by remember { mutableStateOf(false) }
     var editingValue by remember { mutableStateOf<ValueItem?>(null) }
 
-    val activeValues = values.filter { it.isActive }.sortedBy { it.name }
-    val inactiveValues = values.filter { !it.isActive }.sortedBy { it.name }
+    val activeValues = values.filter { it.isActive }
+        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+    val inactiveValues = values.filter { !it.isActive }
+        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
 
     Scaffold(
         floatingActionButton = {
